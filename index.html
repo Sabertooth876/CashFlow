@@ -510,87 +510,83 @@ button,input,select,textarea{font:inherit}
 .stash-spots b{color:var(--text);font-weight:500}
 .stash-hz{display:block;margin-top:8px;padding:0;background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;text-align:left}
 /* Benji (v3.3) */
-.k2 .k-aura{transform-box:fill-box;transform-origin:50% 100%;animation:kFlame 1.4s ease-in-out infinite}
-@keyframes kFlame{0%,100%{transform:scaleY(1) scaleX(1);opacity:.85}50%{transform:scaleY(1.08) scaleX(.97);opacity:1}}
-.k2 .k-eyes{transform-box:fill-box;transform-origin:center;animation:kBlink 4.8s infinite}
-@keyframes kBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.k2 .k-tuft{transform-box:fill-box;transform-origin:50% 100%;animation:kTuft 2.4s ease-in-out infinite}
-@keyframes kTuft{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
-.k2 .k-spark{animation:kTw 1.6s ease-in-out infinite}
-@keyframes kTw{0%,100%{opacity:.5}50%{opacity:1}}
-.k2 .k-crown{animation:kFloat 2.2s ease-in-out infinite}
-@keyframes kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
-.k2 .k-wings{transform-box:fill-box;transform-origin:center;animation:kWing 1.6s ease-in-out infinite}
-@keyframes kWing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.9)}}
-.k2 .k-coins{transform-box:view-box;transform-origin:30px 34px;animation:kOrbit 6s linear infinite}
-@keyframes kOrbit{to{transform:rotate(360deg)}}
-.k2 .k-ring{transform-box:fill-box;transform-origin:center;animation:kOrbit 10s linear infinite}
-.k2 .k-sweat{animation:kSweat 1.8s ease-in infinite}
-@keyframes kSweat{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}100%{opacity:0;transform:translateY(5px)}}
+/* Street look (v3.7): still at rest; its flourishes play once when Benji reacts, same as Atelier */
+.k2 .k-aura{transform-box:fill-box;transform-origin:50% 100%;animation:kFlame .7s ease-in-out .2s 2}
+@keyframes kFlame{0%,100%{transform:scaleY(1) scaleX(1);opacity:.85}50%{transform:scaleY(1.12) scaleX(.96);opacity:1}}
+.k2 .k-tuft{transform-box:fill-box;transform-origin:50% 100%;animation:kTuftHit .9s ease-out .25s backwards}
+@keyframes kTuftHit{0%,100%{transform:none}30%{transform:rotate(12deg)}60%{transform:rotate(-6deg)}}
+.k2 .k-spark{transform-box:fill-box;transform-origin:center;animation:aPop .9s cubic-bezier(.34,1.56,.64,1) .25s backwards}
+.k2 .k-crown{animation:kCrownDrop .6s cubic-bezier(.2,1.5,.4,1) .3s backwards}
+@keyframes kCrownDrop{from{opacity:0;transform:translateY(-5px)}}
+.k2 .k-wings{transform-box:fill-box;transform-origin:center;animation:kWing .4s ease-in-out .3s 3}
+@keyframes kWing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86)}}
+.k2 .k-coins{transform-box:view-box;transform-origin:30px 34px;animation:aSettle 1.6s cubic-bezier(.22,1,.36,1) backwards}
+.k2 .k-ring{animation:aFade 1.2s ease-out backwards}
+.k2 .k-sweat{animation:aDrip 1.2s ease-out .2s backwards}
 .k2.gold{filter:drop-shadow(0 0 8px rgba(251,191,36,.6))}
 @media (prefers-reduced-motion:reduce){.k2 *{animation:none!important}}
 /* Benji Atelier look (v3.6): still at rest; game-style action reactions when something happens */
 .k3{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.mascot.k3{animation:none}
-.k3 .a-shut{opacity:0;animation:aShut 6.4s infinite}
-.k3 .a-open{animation:aOpen 6.4s infinite}
+.mascot:is(.k2,.k3){animation:none}
+:is(.k2,.k3) .a-shut{opacity:0;animation:aShut 6.4s infinite}
+:is(.k2,.k3) .a-open{animation:aOpen 6.4s infinite}
 @keyframes aOpen{0%,96%,99%,100%{opacity:1}96.5%,98.5%{opacity:0}}
 @keyframes aShut{0%,96%,99%,100%{opacity:0}96.5%,98.5%{opacity:1}}
-.k3 .a-flower{transform-box:fill-box;transform-origin:center;animation:aSwing 1.8s ease-out .15s backwards}
+:is(.k2,.k3) .a-flower{transform-box:fill-box;transform-origin:center;animation:aSwing 1.8s ease-out .15s backwards}
 @keyframes aSwing{0%{transform:rotate(0)}18%{transform:rotate(16deg)}42%{transform:rotate(-10deg)}64%{transform:rotate(5deg)}84%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
-.k3 .a-quill{transform-box:fill-box;transform-origin:0 100%;animation:aNudge 1.4s ease-out .1s backwards}
-.k3 .a-tail{transform-box:fill-box;transform-origin:30% 0;animation:aNudge 1.6s ease-out .2s backwards}
+:is(.k2,.k3) .a-quill{transform-box:fill-box;transform-origin:0 100%;animation:aNudge 1.4s ease-out .1s backwards}
+:is(.k2,.k3) .a-tail{transform-box:fill-box;transform-origin:30% 0;animation:aNudge 1.6s ease-out .2s backwards}
 @keyframes aNudge{0%{transform:rotate(0)}30%{transform:rotate(5deg)}65%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
-.k3 .a-spark{transform-box:fill-box;transform-origin:center;animation:aPop .9s cubic-bezier(.34,1.56,.64,1) .25s backwards}
-.k3 .a-spark.s2{animation-delay:.4s}.k3 .a-spark.s3{animation-delay:.55s}
+:is(.k2,.k3) .a-spark{transform-box:fill-box;transform-origin:center;animation:aPop .9s cubic-bezier(.34,1.56,.64,1) .25s backwards}
+:is(.k2,.k3) .a-spark.s2{animation-delay:.4s}:is(.k2,.k3) .a-spark.s3{animation-delay:.55s}
 @keyframes aPop{from{opacity:0;transform:scale(.3)}}
-.k3 .a-glow{animation:aFade 1.2s ease-out backwards}
+:is(.k2,.k3) .a-glow{animation:aFade 1.2s ease-out backwards}
 @keyframes aFade{from{opacity:0}}
-.k3 .a-bird{animation:aHop .8s ease-out .3s backwards}
+:is(.k2,.k3) .a-bird{animation:aHop .8s ease-out .3s backwards}
 @keyframes aHop{0%{transform:translateY(0)}35%{transform:translateY(-2px)}100%{transform:translateY(0)}}
-.k3 .a-wing{transform-box:fill-box;transform-origin:15% 100%;transform:scaleY(.45);animation:aFlutter .24s ease-in-out .3s 5}
+:is(.k2,.k3) .a-wing{transform-box:fill-box;transform-origin:15% 100%;transform:scaleY(.45);animation:aFlutter .24s ease-in-out .3s 5}
 @keyframes aFlutter{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
-.k3 .a-coins{transform-box:view-box;transform-origin:30px 32px;animation:aSettle 1.6s cubic-bezier(.22,1,.36,1) backwards}
+:is(.k2,.k3) .a-coins{transform-box:view-box;transform-origin:30px 32px;animation:aSettle 1.6s cubic-bezier(.22,1,.36,1) backwards}
 @keyframes aSettle{from{transform:rotate(-35deg);opacity:0}}
-.k3 .a-draw{animation:aDraw 1.8s cubic-bezier(.22,1,.36,1) backwards}
+:is(.k2,.k3) .a-draw{animation:aDraw 1.8s cubic-bezier(.22,1,.36,1) backwards}
 @keyframes aDraw{from{stroke-dashoffset:232.5}}
-.k3 .a-after{animation:aFade .8s ease-out 1.2s backwards}
-.k3 .a-sweat{animation:aDrip 1.2s ease-out .2s backwards}
+:is(.k2,.k3) .a-after{animation:aFade .8s ease-out 1.2s backwards}
+:is(.k2,.k3) .a-sweat{animation:aDrip 1.2s ease-out .2s backwards}
 @keyframes aDrip{from{opacity:0;transform:translateY(-2px)}}
-.k3 .a-z{animation:aRise 1.4s ease-out .2s backwards}
+:is(.k2,.k3) .a-z{animation:aRise 1.4s ease-out .2s backwards}
 @keyframes aRise{from{opacity:0;transform:translateY(2.5px)}}
 .k3.gold{filter:drop-shadow(0 0 7px rgba(233,185,73,.4)) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.k3 .a-body{transform-box:view-box;transform-origin:30px 66px}
-.k3.mood-cool .a-body,.k3.mood-hyped .a-body,.k3.mood-money .a-body{animation:aStrike .95s cubic-bezier(.2,.9,.3,1) backwards}
+:is(.k2,.k3) .a-body{transform-box:view-box;transform-origin:30px 66px}
+:is(.k2,.k3).mood-cool .a-body,:is(.k2,.k3).mood-hyped .a-body,:is(.k2,.k3).mood-money .a-body{animation:aStrike .95s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes aStrike{0%{transform:none}16%{transform:translate(-1.6px,1.2px) rotate(-3.5deg) scale(.97)}26%{transform:translate(2.6px,-1.4px) rotate(2.8deg) scale(1.05)}36%{transform:translate(2.6px,-1.4px) rotate(2.8deg) scale(1.05)}62%{transform:translate(-.4px,.2px) rotate(-.6deg) scale(.995)}100%{transform:none}}
-.k3.mood-worried .a-body{animation:aGuard .9s ease-out backwards}
+:is(.k2,.k3).mood-worried .a-body{animation:aGuard .9s ease-out backwards}
 @keyframes aGuard{0%{transform:none}18%{transform:translateY(1.6px) scale(.96)}34%{transform:translate(-1.2px,1.2px) scale(.96)}46%{transform:translate(1.2px,1.2px) scale(.96)}58%{transform:translate(-.6px,.8px) scale(.97)}100%{transform:none}}
-.k3.mood-sad .a-body{animation:aKnock 1s cubic-bezier(.2,.9,.3,1) backwards}
+:is(.k2,.k3).mood-sad .a-body{animation:aKnock 1s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes aKnock{0%{transform:none}14%{transform:translate(-3.4px,1.2px) rotate(-6deg)}40%{transform:translate(-3px,1px) rotate(-5deg)}100%{transform:none}}
-.k3.mood-side .a-body{animation:aPeek .8s cubic-bezier(.2,.9,.3,1) backwards}
+:is(.k2,.k3).mood-side .a-body{animation:aPeek .8s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes aPeek{0%{transform:none}30%{transform:rotate(-4deg) scale(1.04)}100%{transform:none}}
-.k3 .a-slash{opacity:0;stroke-dashoffset:100;animation:aSlash .95s linear backwards}
-.k3 .a-slash.s2{animation-delay:.06s}
+:is(.k2,.k3) .a-slash{opacity:0;stroke-dashoffset:100;animation:aSlash .95s linear backwards}
+:is(.k2,.k3) .a-slash.s2{animation-delay:.06s}
 @keyframes aSlash{0%,20%{opacity:0;stroke-dashoffset:100}23%{opacity:1}33%{opacity:1;stroke-dashoffset:0}62%,100%{opacity:0;stroke-dashoffset:-60}}
-.k3 .a-flash{opacity:0;transform-box:fill-box;transform-origin:center;animation:aImpact .95s ease-out backwards}
+:is(.k2,.k3) .a-flash{opacity:0;transform-box:fill-box;transform-origin:center;animation:aImpact .95s ease-out backwards}
 @keyframes aImpact{0%,24%{opacity:0;transform:scale(.3)}31%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
-.k3 .a-sparks{opacity:0;transform-box:view-box;transform-origin:34px 28px;animation:aSparks .95s ease-out backwards}
+:is(.k2,.k3) .a-sparks{opacity:0;transform-box:view-box;transform-origin:34px 28px;animation:aSparks .95s ease-out backwards}
 @keyframes aSparks{0%,26%{opacity:0;transform:scale(.3)}34%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
-.k3 .a-coinburst{opacity:0;transform-box:view-box;transform-origin:34px 28px;animation:aCoins 1.1s cubic-bezier(.2,.9,.3,1) .05s backwards}
+:is(.k2,.k3) .a-coinburst{opacity:0;transform-box:view-box;transform-origin:34px 28px;animation:aCoins 1.1s cubic-bezier(.2,.9,.3,1) .05s backwards}
 @keyframes aCoins{0%,26%{opacity:0;transform:scale(.2)}36%{opacity:1}100%{opacity:0;transform:scale(2.2) translateY(-2px)}}
 .mascot-wrap.settled,.mascot-wrap.settled .mascot-bubble{animation:none}
-.mascot-wrap.settled .k3 *:not(.a-open):not(.a-shut){animation:none}
-.form-tile:not(.cur) .k3 *,.look-face .k3 *{animation:none}
+.mascot-wrap.settled :is(.k2,.k3) *:not(.a-open):not(.a-shut){animation:none}
+.form-tile:not(.cur) :is(.k2,.k3) *,.look-face :is(.k2,.k3) *{animation:none}
 @media (prefers-reduced-motion:reduce){.k3 *{animation:none!important}}
-/* Level-up scene, Atelier look (v3.6): power-up. Charge, flash, shockwave, impact lines, slam, energy wings. One shot, then still. */
-.cashi-evolve.atelier{animation:ceIn .2s ease,trigShake .42s linear .7s}
+/* Level-up scene, both looks (v3.7): power-up. Charge, flash, shockwave, impact lines, slam, energy wings. One shot, then still. */
+.cashi-evolve.power{animation:ceIn .2s ease,trigShake .42s linear .7s}
 @keyframes trigShake{0%,100%{transform:none}15%{transform:translate(5px,-3px)}30%{transform:translate(-5px,3px)}45%{transform:translate(4px,2px)}60%{transform:translate(-3px,-2px)}75%{transform:translate(2px,1px)}}
-.cashi-evolve.atelier .ce-lines{inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.32) 0 2.5deg,transparent 2.5deg 9deg);-webkit-mask:radial-gradient(circle,transparent 18%,#000 34%,transparent 70%);mask:radial-gradient(circle,transparent 18%,#000 34%,transparent 70%);opacity:0;animation:trigLines .9s ease-out .7s both}
+.cashi-evolve.power .ce-lines{inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.32) 0 2.5deg,transparent 2.5deg 9deg);-webkit-mask:radial-gradient(circle,transparent 18%,#000 34%,transparent 70%);mask:radial-gradient(circle,transparent 18%,#000 34%,transparent 70%);opacity:0;animation:trigLines .9s ease-out .7s both}
 @keyframes trigLines{0%{opacity:0;transform:scale(1.4)}20%{opacity:1}100%{opacity:0;transform:scale(1)}}
-.cashi-evolve.atelier .ce-flash{background:radial-gradient(circle at 50% 42%,#fff8e0,rgba(255,214,120,.85) 30%,transparent 70%);animation:ceFlash .6s ease-out .68s}
-.cashi-evolve.atelier .ce-old{animation:trigCharge .72s ease-in forwards}
+.cashi-evolve.power .ce-flash{background:radial-gradient(circle at 50% 42%,#fff8e0,rgba(255,214,120,.85) 30%,transparent 70%);animation:ceFlash .6s ease-out .68s}
+.cashi-evolve.power .ce-old{animation:trigCharge .72s ease-in forwards}
 @keyframes trigCharge{0%{transform:none;filter:none}35%{transform:translateX(-1.5px)}45%{transform:translateX(1.5px)}55%{transform:translateX(-2px);filter:brightness(1.4) drop-shadow(0 0 8px #ffd979)}65%{transform:translateX(2px)}85%{transform:scale(1.06);filter:brightness(2.4) drop-shadow(0 0 18px #ffd979);opacity:1}100%{transform:scale(1.1);opacity:0}}
-.cashi-evolve.atelier .ce-new{animation:trigSlam .55s cubic-bezier(.2,1.5,.4,1) .72s both;filter:drop-shadow(0 0 14px rgba(255,217,121,.55))}
+.cashi-evolve.power .ce-new{animation:trigSlam .55s cubic-bezier(.2,1.5,.4,1) .72s both;filter:drop-shadow(0 0 14px rgba(255,217,121,.55))}
 @keyframes trigSlam{0%{opacity:0;transform:scale(1.4)}100%{opacity:1;transform:none}}
 .ce-ring{position:absolute;left:-18px;top:-18px;width:226px;height:226px;overflow:visible;pointer-events:none}
 .ce-ring .shock{fill:none;stroke:#ffe3a3;opacity:0;transform-box:view-box;transform-origin:113px 113px;animation:trigShock .75s cubic-bezier(.2,.8,.2,1) .72s both}
@@ -598,7 +594,7 @@ button,input,select,textarea{font:inherit}
 @keyframes trigShock{0%{opacity:0;transform:scale(.15);stroke-width:8}10%{opacity:1}100%{opacity:0;transform:scale(1.5);stroke-width:.6}}
 .ce-ring .wing{transform-box:view-box;transform-origin:113px 150px;opacity:0;animation:trigWing .6s cubic-bezier(.2,1.4,.4,1) .78s both}
 @keyframes trigWing{0%{opacity:0;transform:scale(.3)}100%{opacity:.9;transform:none}}
-.cashi-evolve.atelier .ce-title{font-style:italic;animation:trigText .45s cubic-bezier(.2,1.5,.4,1) 1.05s both}
+.cashi-evolve.power .ce-title{font-style:italic;animation:trigText .45s cubic-bezier(.2,1.5,.4,1) 1.05s both}
 @keyframes trigText{0%{opacity:0;transform:scale(1.8) skewX(-10deg)}100%{opacity:1;transform:skewX(-6deg)}}
 .ce-stamp{position:absolute;right:-26px;top:-6px;z-index:3;font-family:var(--font-body);font-weight:800;font-style:italic;font-size:26px;line-height:1;color:#ffe9a8;text-shadow:0 3px 0 #7a4f12,0 0 18px rgba(255,200,80,.6);opacity:0;transform:skewX(-10deg) rotate(8deg);animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) 1.15s both}
 @keyframes stampIn{0%{opacity:0;transform:skewX(-10deg) rotate(8deg) scale(2.4)}100%{opacity:1;transform:skewX(-10deg) rotate(8deg) scale(1)}}
@@ -1018,6 +1014,14 @@ function mascotV2(mood, f, id) {
   const shades = f >= 4 ? `<g><path d="M17.6 19.6 h10 l-1 3.4 h-8 Z M32.4 19.6 h10 l-1 3.4 h-8 Z" fill="${ink}" stroke="${cyan}" stroke-width=".6"/><path d="M27.6 20.4 h4.8" stroke="${ink}" stroke-width="1.2"/><path d="M19 20.4 l3 0" stroke="${pink}" stroke-width=".8"/></g>` : '';
   const crown = f >= 7 ? `<g class="k-crown"><path d="M21 6 L22.6 -1 L26.4 3.2 L30 -3.4 L33.6 3.2 L37.4 -1 L39 6 Z" fill="${gold}" stroke="${ink}" stroke-width="1"/><circle cx="30" cy="3.6" r="1.2" fill="${pink}"/></g>` : '';
   const coins = f >= 9 ? `<g class="k-coins"><g><circle cx="2" cy="40" r="3" fill="${gold}" stroke="${ink}" stroke-width=".7"/><text x="2" y="41.6" text-anchor="middle" font-size="4" font-weight="900" fill="${ink}">$</text></g><g><circle cx="58" cy="44" r="3" fill="${gold}" stroke="${ink}" stroke-width=".7"/><text x="58" y="45.6" text-anchor="middle" font-size="4" font-weight="900" fill="${ink}">$</text></g><g><rect x="50" y="20" width="9" height="5" rx="1" fill="#16a34a" stroke="${ink}" stroke-width=".6" transform="rotate(-18 54.5 22.5)"/></g></g>` : '';
+  // Action hit (v3.7): same strike as the Atelier look, in Street neon. Hidden at rest; CSS plays it once when Benji reacts.
+  const r2 = v => +v.toFixed(2);
+  let sp = '';
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .3; sp += `M${r2(34 + 6 * Math.cos(a))} ${r2(28 + 6 * Math.sin(a))} L${r2(34 + 13 * Math.cos(a))} ${r2(28 + 13 * Math.sin(a))} ` }
+  const strike = mood === 'cool' || mood === 'hyped' || mood === 'money';
+  const hit = mood === 'sleepy' || mood === 'side' ? '' : `<g class="a-hit"><circle class="a-flash" cx="34" cy="28" r="18" fill="url(#fx${N})"/>`
+    + (strike ? `<path class="a-slash" d="M-6 56 Q20 34 66 2" fill="none" stroke="url(#sl${N})" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/><path class="a-slash s2" d="M-2 66 Q26 42 68 16" fill="none" stroke="url(#sl${N})" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/><path class="a-sparks" d="${sp}" fill="none" stroke="#e8fdff" stroke-width="1.1" stroke-linecap="round"/>` : '')
+    + (mood === 'money' ? `<g class="a-coinburst">${[[26, 22], [42, 21], [27, 35], [43, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${gold}" stroke="${ink}" stroke-width=".35"/>`).join('')}</g>` : '') + `</g>`;
   return `<svg viewBox="-10 -10 80 80" xmlns="http://www.w3.org/2000/svg" class="mascot k2 mood-${mood}${goldForm ? ' gold' : ''}" aria-hidden="true">
   <defs>
     <linearGradient id="hd${N}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cyan}"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
@@ -1027,9 +1031,11 @@ function mascotV2(mood, f, id) {
     <linearGradient id="fl${N}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4c1d95" stop-opacity=".95"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></linearGradient>
     <linearGradient id="fl2${N}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1e1b4b" stop-opacity=".9"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient>
     <linearGradient id="sun${N}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pink}"/><stop offset=".5" stop-color="#ff9a3c"/><stop offset="1" stop-color="${cyan}"/></linearGradient>
+    <linearGradient id="sl${N}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#e8fdff"/><stop offset="1" stop-color="${pink}"/></linearGradient>
+    <radialGradient id="fx${N}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="${mood === 'sad' ? '#ff8a8a' : mood === 'worried' ? '#ffc27a' : cyan}" stop-opacity=".6"/><stop offset="1" stop-color="${cyan}" stop-opacity="0"/></radialGradient>
   </defs>
   ${ring}${flames}${wings}
-  <path d="M13.6 68 Q13.6 49 30 48 Q46.4 49 46.4 68 Z" fill="url(#hd${N})" stroke="${ink}" stroke-width="1.4"/>
+  <g class="a-body"><path d="M13.6 68 Q13.6 49 30 48 Q46.4 49 46.4 68 Z" fill="url(#hd${N})" stroke="${ink}" stroke-width="1.4"/>
   <path d="M24.4 48.6 Q30 53.6 35.6 48.6" stroke="${ink}" stroke-width="1.1" fill="none"/>
   <path d="M27.6 52 v5.4 M32.4 52 v5.4" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>
   ${jacket}${chain}
@@ -1038,7 +1044,7 @@ function mascotV2(mood, f, id) {
   <path d="M16 30.6 Q15.4 44.6 30 47 Q44.6 44.6 44 30.6 Q43.6 18 30 17.6 Q16.4 18 16 30.6 Z" fill="${skin}" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
   <path d="M16.6 31 Q17 40 22 44" stroke="${pink}" stroke-width="1" fill="none" opacity=".75"/><path d="M43.4 31 Q43 40 38 44" stroke="${cyan}" stroke-width="1" fill="none" opacity=".75"/>
   <g transform="rotate(-14 40 40)"><rect x="37.4" y="38.6" width="6.4" height="2.8" rx="1.2" fill="#fde7c8" stroke="${ink}" stroke-width=".7"/><path d="M39.6 39.4 v1.2 M41.6 39.4 v1.2" stroke="${ink}" stroke-width=".4"/></g>
-  <g class="k-eyes">${eyes}</g>${mouth}
+  <g class="k-eyes">${mood === 'hyped' || mood === 'sleepy' ? eyes : `<g class="a-open">${eyes}</g><g class="a-shut"><path d="M18.4 35.2 Q23 37.2 27.8 35 M32.2 35 Q37 37.2 41.6 35.2" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`}</g>${mouth}
   <path d="M15.6 25.6 L17.4 29.6 L19.8 25.4 L22 29.2 L24.6 25.2 L27.2 29.8 L30 25.2 L32.8 29.8 L35.4 25.2 L38 29.2 L40.2 25.4 L42.6 29.6 L44.4 25.6 L44.4 23 L15.6 23 Z" fill="${goldForm ? gold : '#14141f'}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M15.4 25 Q15 8.8 30 8.6 Q45 8.8 44.6 25 Z" fill="#111827" stroke="${ink}" stroke-width="1.5"/>
   <path d="M15.6 22.4 Q30 19.6 44.4 22.4 L44.6 25.4 Q30 22.6 15.4 25.4 Z" fill="${pink}" stroke="${ink}" stroke-width="1"/>
@@ -1047,7 +1053,7 @@ function mascotV2(mood, f, id) {
   <path d="M43.4 20.4 Q53 19.6 57.4 24 Q51.4 25.6 44.2 24.6 Z" fill="${pink}" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M19 13.6 Q24 10.2 30 10" stroke="${cyan}" stroke-width="1" fill="none" opacity=".8"/>
   <g transform="translate(35.6 12.4) scale(.55)"><rect x="0" y="4" width="1.6" height="4" rx=".6" fill="${cyan}"/><rect x="2.4" y="1.6" width="1.6" height="6.4" rx=".6" fill="${cyan}"/><rect x="4.8" y="3" width="1.6" height="5" rx=".6" fill="${cyan}"/><rect x="7.2" y="0" width="1.6" height="8" rx=".6" fill="${pink}"/></g>
-  ${brows}${shades}${crown}${spark}${coins}${fx}
+  ${brows}${shades}${crown}</g>${spark}${coins}${fx}${hit}
 </svg>`;
 }
 
@@ -1607,7 +1613,7 @@ const csb=el('button','btn-secondary');csb.innerHTML=`<svg width="16" height="16
 const jb=el('button','btn-secondary');jb.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export JSON (full backup)`;jb.addEventListener('click',exportJSON);df.appendChild(jb);df.appendChild(spc(8));
 const ib=el('button','btn-secondary');ib.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Import JSON Backup`;ib.addEventListener('click',importJSON);df.appendChild(ib);df.appendChild(spc(8));const scb=el('button','btn-secondary');scb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Lock & privacy ('+(getLock()?'lock on':'lock off')+')';scb.addEventListener('click',()=>{state.modal={type:'security'};render()});df.appendChild(scb);df.appendChild(spc(8));const cvb=el('button','btn-secondary');cvb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Import bank CSV';cvb.addEventListener('click',startCsvImport);df.appendChild(cvb);df.appendChild(spc(8));const acb=el('button','btn-secondary');acb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Accounts and transfers ('+state.accounts.length+')';acb.addEventListener('click',()=>{state.modal={type:'accounts'};render()});df.appendChild(acb);df.appendChild(spc(8));
 const clb=el('button','btn-secondary btn-danger');clb.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg> Delete All Data`;clb.addEventListener('click',async()=>{if(!confirm('Delete ALL data permanently?'))return;if(!confirm('Are you absolutely sure?'))return;try{await rxClear()}catch(e){}receiptIds.clear();state.transactions=[];state.recurring=[];state.budgets={};state.customCategories=[];state.bills=[];state.savingsGoal=0;state.pardnas=[];state.accounts=[];state.transfers=[];state.funds=[];state.goals=[];state.ious=[];state.debts=[];state.survivalMode=false;state.taxRate=0;state.lastBackup=null;state.startingBalance=0;state.debtExtra=0;state.hurricane=null;state.invoices=[];state.insurance=null;state.payslips=[];state.stash=null;state.zeroDays=[];state.cashiBest=0;state.cashiSeen=null;saveState();state.modal=null;render()});df.appendChild(clb);sh.appendChild(df);
-const info=el('div');info.style.cssText='text-align:center;font-size:11px;color:var(--text-fade);padding-top:16px;border-top:1px solid var(--border);font-family:var(--font-mono);letter-spacing:.1em';info.innerHTML=`RIDDIM v3.6 · DATA STORED LOCALLY<br>LAST BACKUP: ${state.lastBackup?new Date(state.lastBackup).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}).toUpperCase():'NEVER'}${state.storagePersisted===true?' · STORAGE PERSISTENT':state.storagePersisted===false?' · STORAGE BEST-EFFORT':''}<br>${state.transactions.length} TX · ${state.recurring.length} RECURRING · ${Object.keys(state.budgets).length} BUDGETS · ${receiptIds.size} RECEIPTS`;sh.appendChild(info)}
+const info=el('div');info.style.cssText='text-align:center;font-size:11px;color:var(--text-fade);padding-top:16px;border-top:1px solid var(--border);font-family:var(--font-mono);letter-spacing:.1em';info.innerHTML=`RIDDIM v3.7 · DATA STORED LOCALLY<br>LAST BACKUP: ${state.lastBackup?new Date(state.lastBackup).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}).toUpperCase():'NEVER'}${state.storagePersisted===true?' · STORAGE PERSISTENT':state.storagePersisted===false?' · STORAGE BEST-EFFORT':''}<br>${state.transactions.length} TX · ${state.recurring.length} RECURRING · ${Object.keys(state.budgets).length} BUDGETS · ${receiptIds.size} RECEIPTS`;sh.appendChild(info)}
 
 function exportCSV(){const rows=[['id','date','type','amount','currency','primary_equiv','category_or_source','payment_method','note','auto_generated']];[...state.transactions].sort((a,b)=>pL(a.date)-pL(b.date)).forEach(t=>{rows.push([t.id,t.date,t.type,t.amount,t.currency,txInPrimary(t).toFixed(2),t.type==='expense'?(t.category||''):(t.source||''),t.type==='expense'?(t.paymentMethod||'cash'):'',(t.note||'').replace(/"/g,'""'),t.autoGenerated?'yes':'no'])});const csv=rows.map(r=>r.map(c=>`"${String(c)}"`).join(',')).join('\n');dl(csv,'text/csv',`riddim_${todayISO()}.csv`)}
 function importJSON(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.addEventListener('change',(e)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{let d=JSON.parse(r.result);if(d&&d.cfenc){const pw=prompt('This backup is password-protected. Enter its password:');if(!pw)return;try{d=await decryptBackup(d,pw)}catch(e){alert('Wrong password, or the file is damaged.');return}}const rxCount=d.receipts?Object.keys(d.receipts).length:0;if(!confirm(`Import will REPLACE current data with:\n• ${d.transactions?.length||0} transactions\n• ${d.recurring?.length||0} recurring\n• ${Object.keys(d.budgets||{}).length} budgets\n• ${rxCount} receipt photos\nContinue?`))return;state.transactions=(d.transactions||[]).map(mt);state.recurring=(d.recurring||[]).map(mt);state.budgets=d.budgets||{};state.customCategories=d.customCategories||[];if(d.primaryCurrency)state.primaryCurrency=d.primaryCurrency;if(d.secondaryCurrency)state.secondaryCurrency=d.secondaryCurrency;if(d.exchangeRate)state.exchangeRate=cleanRate(d.exchangeRate);if(d.exchangeRateUpdatedAt)state.exchangeRateUpdatedAt=d.exchangeRateUpdatedAt;if(typeof d.startingBalance==='number')state.startingBalance=d.startingBalance;state.bills=d.bills||[];if(typeof d.savingsGoal==='number')state.savingsGoal=d.savingsGoal;if(typeof d.bigNoteThreshold==='number')state.bigNoteThreshold=d.bigNoteThreshold;if(typeof d.taxRate==='number')state.taxRate=d.taxRate;if(typeof d.taxThreshold==='number')state.taxThreshold=d.taxThreshold;if(typeof d.bufferMonths==='number')state.bufferMonths=d.bufferMonths;state.pardnas=d.pardnas||[];state.accounts=d.accounts||[];state.transfers=d.transfers||[];state.funds=d.funds||[];state.goals=d.goals||[];state.ious=d.ious||[];state.debts=d.debts||[];state.debtExtra=Number(d.debtExtra)||0;if(Array.isArray(d.essentials)&&d.essentials.length)state.essentials=d.essentials;state.hurricane=d.hurricane||null;state.invoices=Array.isArray(d.invoices)?d.invoices:[];state.insurance=d.insurance||null;if(d.taxMode)state.taxMode=d.taxMode==='jm'?'jm':'flat';if(typeof d.taxNhtRate==='number')state.taxNhtRate=d.taxNhtRate;if(typeof d.taxSalaryUsesThreshold==='boolean')state.taxSalaryUsesThreshold=d.taxSalaryUsesThreshold;state.payslips=Array.isArray(d.payslips)?d.payslips:[];if(d.taxJmRates)state.taxJmRates=Object.assign({nis:6,edu:2.25,inc:25},d.taxJmRates);if(THEMES[d.theme])state.theme=d.theme;if(d.mascotLook==='street'||d.mascotLook==='atelier')state.mascotLook=d.mascotLook;if(Array.isArray(d.hiddenCats))state.hiddenCats=d.hiddenCats;if(Array.isArray(d.quickCats))state.quickCats=d.quickCats;state.lastCashCheck=Number(d.lastCashCheck)||0;state.lastBankCheck=Number(d.lastBankCheck)||0;state.stash=d.stash&&typeof d.stash==='object'?d.stash:null;state.zeroDays=Array.isArray(d.zeroDays)?d.zeroDays:[];state.cashiBest=Number(d.cashiBest)||0;state.cashiSeen=d.cashiSeen||null;migrateCategories();saveState();// Restore receipts
@@ -1786,7 +1792,7 @@ function loggingStreak(){return loggingStreakInfo().n}
 function markZeroDays(isos){const z=new Set(state.zeroDays||[]);isos.forEach(i=>z.add(i));state.zeroDays=[...z].sort().slice(-400);saveState()}
 function todayHasExpense(){const t=todayISO();return state.transactions.some(x=>x.type==='expense'&&x.date===t)}
 // ---------- Transformation scene ----------
-function cashiEvolve(idx,streak){document.querySelectorAll('.cashi-evolve').forEach(x=>x.remove());const f=benjiForms()[idx];const at=benjiLook()==='atelier';const ov=el('div','cashi-evolve'+(at?' atelier':''));ov.setAttribute('role','dialog');ov.setAttribute('aria-label',`Benji leveled up to ${f.name}`);ov.innerHTML=`<div class="ce-lines"></div><div class="ce-flash"></div><div class="ce-stage">${at?'<svg class="ce-ring" viewBox="0 0 226 226" aria-hidden="true"><defs><linearGradient id="trigWg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd979" stop-opacity=".9"/><stop offset="1" stop-color="#5eead4" stop-opacity=".12"/></linearGradient></defs><path class="wing" d="M108 150 C80 140 46 112 30 64 C52 84 66 88 80 86 C62 74 54 52 56 26 C74 54 90 68 100 92 C96 74 98 60 104 46 C110 80 112 120 108 150 Z" fill="url(#trigWg)"/><path class="wing" d="M118 150 C146 140 180 112 196 64 C174 84 160 88 146 86 C164 74 172 52 170 26 C152 54 136 68 126 92 C130 74 128 60 122 46 C116 80 114 120 118 150 Z" fill="url(#trigWg)"/><circle class="shock" cx="113" cy="113" r="100"/><circle class="shock" cx="113" cy="113" r="100"/></svg><div class="ce-stamp">'+(HYPE_LEVEL[idx]||'Wicked!')+'</div>':''}<div class="ce-old">${mascotSVG('happy',Math.max(0,idx-1))}</div><div class="ce-new">${mascotSVG('proud',idx)}</div></div><div class="ce-kicker">${streak}-day honest streak</div><div class="ce-title">Benji leveled up!</div><div class="ce-name">${esc(f.name)}</div><div class="ce-note">${esc(f.note)}</div><div class="ce-tap">Tap to continue</div>`;const close=()=>{if(!ov.isConnected)return;ov.classList.add('out');setTimeout(()=>ov.remove(),380)};ov.addEventListener('click',close);setTimeout(close,7000);document.body.appendChild(ov)}
+function cashiEvolve(idx,streak){document.querySelectorAll('.cashi-evolve').forEach(x=>x.remove());const f=benjiForms()[idx];const ov=el('div','cashi-evolve power');ov.setAttribute('role','dialog');ov.setAttribute('aria-label',`Benji leveled up to ${f.name}`);ov.innerHTML=`<div class="ce-lines"></div><div class="ce-flash"></div><div class="ce-stage">${'<svg class="ce-ring" viewBox="0 0 226 226" aria-hidden="true"><defs><linearGradient id="trigWg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd979" stop-opacity=".9"/><stop offset="1" stop-color="#5eead4" stop-opacity=".12"/></linearGradient></defs><path class="wing" d="M108 150 C80 140 46 112 30 64 C52 84 66 88 80 86 C62 74 54 52 56 26 C74 54 90 68 100 92 C96 74 98 60 104 46 C110 80 112 120 108 150 Z" fill="url(#trigWg)"/><path class="wing" d="M118 150 C146 140 180 112 196 64 C174 84 160 88 146 86 C164 74 172 52 170 26 C152 54 136 68 126 92 C130 74 128 60 122 46 C116 80 114 120 118 150 Z" fill="url(#trigWg)"/><circle class="shock" cx="113" cy="113" r="100"/><circle class="shock" cx="113" cy="113" r="100"/></svg><div class="ce-stamp">'+(HYPE_LEVEL[idx]||'Wicked!')+'</div>'}<div class="ce-old">${mascotSVG('happy',Math.max(0,idx-1))}</div><div class="ce-new">${mascotSVG('proud',idx)}</div></div><div class="ce-kicker">${streak}-day honest streak</div><div class="ce-title">Benji leveled up!</div><div class="ce-name">${esc(f.name)}</div><div class="ce-note">${esc(f.note)}</div><div class="ce-tap">Tap to continue</div>`;const close=()=>{if(!ov.isConnected)return;ov.classList.add('out');setTimeout(()=>ov.remove(),380)};ov.addEventListener('click',close);setTimeout(close,7000);document.body.appendChild(ov)}
 // Celebrate once per form per streak run. A new run starts over; forms you reached stay in the gallery.
 function checkCashiEvolution(){const st=loggingStreakInfo();const idx=cashiFormIdx(st.n);if(st.n>(state.cashiBest||0)){state.cashiBest=st.n}let seen=state.cashiSeen;let celebrate=-1;if(!seen||seen.start!==st.start){if(idx>0)celebrate=idx;state.cashiSeen={start:st.start,idx}}else if(idx>seen.idx){celebrate=idx;seen.idx=idx}else return;saveState();if(celebrate>0)cashiEvolve(celebrate,st.n)}
 // ---------- Money talk ----------
